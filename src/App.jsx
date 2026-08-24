@@ -892,10 +892,21 @@ function Hero({ scrollTo, typedText }) {
           </div>
         </div>
 
-        <div className="pf-fade-up" style={{ animationDelay: "0.15s", display: "flex", justifyContent: "center", marginTop: 170, marginRight: -70 }}>
+        <div
+          className="pf-fade-up pf-hero-visual-wrap"
+          style={{ animationDelay: "0.15s", display: "flex", justifyContent: "center", marginTop: 170, marginRight: -70 }}
+        >
           <HeroVisual />
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 860px) {
+          .pf-hero-grid { grid-template-columns: 1fr !important; }
+          .pf-hero-visual-wrap { margin-top: 32px !important; margin-right: 0 !important; }
+          .pf-avatar { top: -46px !important; right: 4px !important; width: 90px !important; height: 90px !important; }
+        }
+      `}</style>
     </section>
   );
 }
@@ -905,6 +916,7 @@ function HeroVisual() {
     <div style={{ position: "relative", width: "100%", maxWidth: 400 }}>
       {/* avatar */}
       <div
+        className="pf-avatar"
         style={{
           position: "absolute",
           top: -220,
@@ -1076,7 +1088,7 @@ function Education() {
     <section id="education" className="pf-section">
       <span className="pf-eyebrow">Education</span>
       <h2 style={{ fontSize: "clamp(26px, 3.4vw, 36px)", fontWeight: 700, marginBottom: 44 }}>
-        Academic <span className="pf-grad-text">Timeline</span>
+        Academic <span className="pf-grad-text">timeline</span>
       </h2>
 
       <div style={{ position: "relative", paddingLeft: 50 }}>
