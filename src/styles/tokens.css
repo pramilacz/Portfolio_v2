@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Cyan Editorial Design Tokens — Pramila Chamuditha Portfolio
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --bg: #f8fafc;
+  --bg-soft: #f1f5f9;
+  --bg-elevated: #e2e8f0;
+  --bg-surface: #ffffff;
+  --header-bg: rgba(255, 255, 255, 0.92);
+
+  /* Ink */
+  --ink: #111827;
+  --ink-secondary: #334155;
+  --ink-muted: #64748b;
+  --ink-faint: #94a3b8;
+
+  /* Hairlines & Borders */
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Cyan Color System */
+  --cyan: #06b6d4;
+  --cyan-deep: #0891b2;
+  --cyan-bright: #22d3ee;
+  --cyan-light: #cffafe;
+  --cyan-soft: rgba(6, 182, 212, 0.1);
+  --hero-gradient: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+
+  /* High-Contrast Dark Surfaces (alternating cards, process, CTA) */
+  --dark-bg: #0f172a;
+  --dark-surface: #1e293b;
+  --dark-ink: #f8fafc;
+  --dark-muted: #94a3b8;
+  --dark-border: rgba(248, 250, 252, 0.12);
+
+  /* Status Live Indicator */
+  --status-dot: #06b6d4;
+
+  /* Shadows */
+  --shadow-card: 0 22px 50px -28px rgba(15, 23, 42, 0.14);
+  --shadow-stack: 0 -10px 38px -16px rgba(15, 23, 42, 0.12),
+    0 24px 60px -28px rgba(15, 23, 42, 0.16);
+
+  /* Typography */
+  --font-poster: "Barlow Condensed", Impact, sans-serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout Rhythm */
+  --container-max: 1280px;
+  --gutter: clamp(16px, 3.6vw, 44px);
+  --section-py: clamp(72px, 8.5vw, 124px);
+  --header-height: 70px;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 180ms;
+  --duration-base: 340ms;
+  --duration-slow: 720ms;
+}

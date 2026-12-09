@@ -1,0 +1,543 @@
+/* ==========================================================================
+   WIDE UNIFIED SPLIT HERO (97% viewport width · 84vh · 72% / 28% · 28px radius)
+   Matches reference screenshot with right white panel nested inside the single
+   cyan outer hero frame.
+   ========================================================================== */
+
+.cover-hero {
+  width: 100%;
+  padding: 36px 1.5vw 18px;
+  background: var(--bg);
+}
+
+/* ONE UNIFIED HORIZONTAL SPLIT CONTAINER */
+.hero-shell {
+  width: 97%;
+  max-width: 1760px;
+  min-height: clamp(610px, 84vh, 840px);
+  margin-inline: auto;
+  border-radius: 28px;
+  background: var(--hero-gradient);
+  padding: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 72%) minmax(0, 28%);
+  align-items: stretch;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 28px 64px -32px rgba(8, 145, 178, 0.36);
+  isolation: isolate;
+}
+
+/* Soft luminous cyan ambient highlight behind portrait */
+.hero-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 46% 30%,
+      rgba(207, 250, 254, 0.24) 0%,
+      rgba(34, 211, 238, 0.08) 38%,
+      rgba(8, 145, 178, 0) 68%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ==========================================================================
+   LEFT SECTION — 72% DOMINANT CYAN PANEL
+   ========================================================================== */
+.hero-left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(18px, 2.2vw, 30px) clamp(20px, 2.6vw, 34px) clamp(20px, 2.2vw, 28px);
+  color: #ffffff;
+  z-index: 1;
+}
+
+/* Top-left personal brand lockup */
+.hero-brand {
+  position: relative;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: #ffffff;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.hero-brand__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  background: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hero-brand__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.hero-brand__name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* OVERSIZED "PRAMILA" WHITE TYPOGRAPHY BEHIND PORTRAIT */
+.hero-poster {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: clamp(12px, 2vw, 28px);
+  pointer-events: none;
+  z-index: 1;
+  user-select: none;
+}
+
+.hero-poster__wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  transform: translateY(-4%);
+}
+
+.hero-poster__tag {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 0.95vw, 13px);
+  color: rgba(207, 250, 254, 0.8);
+  letter-spacing: 0.04em;
+}
+
+.hero-poster__tag--open {
+  top: -16px;
+  left: 4px;
+}
+
+.hero-poster__tag--close {
+  bottom: -14px;
+  right: 8px;
+}
+
+.hero-poster__word {
+  font-family: var(--font-poster);
+  font-weight: 800;
+  font-size: clamp(128px, 23.5vw, 350px);
+  line-height: 0.82;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 20px 54px rgba(8, 100, 128, 0.24);
+}
+
+/* PROMINENT FOREGROUND PORTRAIT OVERLAPPING TYPOGRAPHY */
+.hero-portrait-layer {
+  position: absolute;
+  inset: -12px 0 -12px 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-left: clamp(20px, 6vw, 96px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hero-portrait-img {
+  height: 92%;
+  max-height: 780px;
+  width: auto;
+  max-width: 90%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 24px 40px rgba(8, 76, 98, 0.34));
+  will-change: transform;
+}
+
+/* Fallback clean neutral portrait placeholder if heroPortrait is set to null */
+.hero-portrait-placeholder {
+  width: clamp(240px, 34%, 380px);
+  height: 78%;
+  border-radius: 22px 22px 0 0;
+  background: rgba(15, 23, 42, 0.26);
+  backdrop-filter: blur(12px);
+  border: 1px dashed rgba(207, 250, 254, 0.55);
+  border-bottom: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #cffafe;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Subtle bottom vignette for crisp button/text readability */
+.hero-left::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  right: 0;
+  bottom: -12px;
+  height: 40%;
+  background: linear-gradient(to top,
+      rgba(6, 78, 99, 0.48) 0%,
+      rgba(6, 78, 99, 0) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Bottom-left identity, CTAs & workplace badge */
+.hero-left__footer {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 440px;
+}
+
+.hero-left__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cyan-light);
+}
+
+.hero-left__eyebrow-line {
+  width: 18px;
+  height: 1px;
+  background: rgba(207, 250, 254, 0.75);
+}
+
+.hero-left__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.hero-left__ghost-link {
+  background: none;
+  border: none;
+  padding: 10px 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  position: relative;
+}
+
+.hero-left__ghost-link::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 5px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.6);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.hero-left__ghost-link:hover::after {
+  background: #ffffff;
+}
+
+.hero-left__org-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 23, 42, 0.34);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(207, 250, 254, 0.25);
+  font-size: 12px;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   RIGHT SECTION — 28% INTEGRATED WHITE PANEL (NESTED INSIDE .hero-shell)
+   ========================================================================== */
+.hero-right {
+  position: relative;
+  z-index: 4;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: clamp(20px, 2.2vw, 30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: 0 12px 34px -18px rgba(15, 23, 42, 0.22);
+}
+
+.hero-right__nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.hero-right__nav-link {
+  background: none;
+  border: none;
+  padding: 4px 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.hero-right__nav-link:hover {
+  color: var(--cyan-deep);
+}
+
+.hero-right__intro {
+  font-family: var(--font-display);
+  font-size: clamp(19px, 1.85vw, 25px);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-block: auto;
+}
+
+.hero-right__highlight {
+  color: var(--cyan-deep);
+}
+
+/* Integrated Résumé Card */
+.hero-resume {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.hero-resume__label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.hero-resume__card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.hero-resume__card:hover {
+  border-color: var(--cyan);
+  box-shadow: 0 12px 28px -18px rgba(6, 182, 212, 0.35);
+}
+
+.hero-resume__name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hero-resume__role {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+
+/* Signature dark pill with cyan arrow circle inside right end */
+.hero-resume__download {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 5px 5px 5px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.hero-resume__download:hover {
+  background: #1e293b;
+  transform: translateY(-1px);
+}
+
+.hero-resume__download-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--cyan);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--duration-base) var(--ease-out-expo),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.hero-resume__download:hover .hero-resume__download-circle {
+  background: var(--cyan-bright);
+  transform: translateX(2px);
+}
+
+.hero-resume__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.hero-resume__pdf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.hero-resume__pdf-link:hover {
+  color: var(--cyan-deep);
+}
+
+.hero-resume__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cyan-deep);
+}
+
+.hero-resume__sub-status {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  padding-left: 15px;
+}
+
+/* ==========================================================================
+   RESPONSIVE — TABLET & MOBILE
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .hero-shell {
+    width: 97%;
+    grid-template-columns: minmax(0, 65%) minmax(0, 35%);
+  }
+
+  .hero-poster__word {
+    font-size: clamp(104px, 18vw, 240px);
+  }
+}
+
+@media (max-width: 900px) {
+  .cover-hero {
+    padding: 12px;
+  }
+
+  .hero-shell {
+    width: 100%;
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    border-radius: 24px;
+    padding: 10px;
+  }
+
+  .hero-left {
+    min-height: 540px;
+    padding: 16px 18px 20px;
+  }
+
+  .hero-portrait-layer {
+    inset: 0;
+    padding-left: 0;
+  }
+
+  .hero-portrait-img {
+    height: 82%;
+    max-width: 92%;
+  }
+
+  .hero-poster__wrap {
+    transform: translateY(-16%);
+  }
+
+  .hero-poster__word {
+    font-size: clamp(84px, 26vw, 180px);
+  }
+
+  .hero-right {
+    border-radius: 18px;
+    padding: 22px 20px;
+  }
+
+  .hero-right__nav {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-left {
+    min-height: 490px;
+  }
+
+  .hero-portrait-img {
+    height: 76%;
+  }
+
+  .hero-poster__word {
+    font-size: clamp(74px, 25vw, 128px);
+  }
+
+  .hero-left__org-pill {
+    font-size: 11px;
+  }
+}

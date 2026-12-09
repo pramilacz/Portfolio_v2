@@ -1,0 +1,146 @@
+.resume-section {
+  padding-block: clamp(72px, 8.5vw, 124px);
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
+}
+
+.resume__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.resume__groups {
+  display: flex;
+  flex-direction: column;
+}
+
+.resume__group {
+  display: grid;
+  grid-template-columns: minmax(160px, 240px) minmax(0, 1fr);
+  gap: 20px 44px;
+  padding-block: clamp(28px, 4vw, 40px);
+  border-top: 1px solid var(--border);
+}
+
+.resume__group-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding-top: 4px;
+}
+
+.resume__entries {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.resume__entry {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.resume__entry:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.resume__entry-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.resume__entry-sub {
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+}
+
+.resume__entry-note {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  max-width: 60ch;
+}
+
+.resume__period {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.resume__period--active {
+  color: var(--cyan-deep);
+  font-weight: 600;
+}
+
+.resume__skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.resume__skill-group {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  gap: 8px 20px;
+  align-items: start;
+}
+
+.resume__skill-cat {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  padding-top: 5px;
+}
+
+.resume__skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.resume__langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.resume__lang-level {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+@media (max-width: 900px) {
+  .resume__group {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .resume__entry {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 600px) {
+  .resume__skill-group {
+    grid-template-columns: 1fr;
+  }
+}
