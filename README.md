@@ -1,3 +1,5 @@
+<img width="1917" height="1002" alt="Screenshot 2026-12-09 143001" src="https://github.com/user-attachments/assets/c092079a-170e-452a-bbea-67ca05220f99" />
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
